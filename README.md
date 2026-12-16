@@ -9,7 +9,6 @@ A small utility to send a webhook when a certain device plays a steam game. When
   "game": {
     "name": "Hades II",
     "app_id": 1145350
-  },
-  "started_at": "2026-12-04T21:07:00Z"
+  }
 }
 ```
