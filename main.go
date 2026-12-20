@@ -4,16 +4,23 @@ import (
 	"time"
 
 	"go.mattglei.ch/steamlog/internal/config"
+	"go.mattglei.ch/steamlog/internal/system"
 	"go.mattglei.ch/timber"
 )
 
 func main() {
 	timber.Timezone(time.Local)
-	timber.Info("hello world")
+	timber.TimeFormat("Jan 2 3:04:05pm")
+	timber.Done("booted")
 
-	conf, err := config.Read()
+	_, err := config.Read()
 	if err != nil {
 		timber.Fatal(err, "failed to read configuration file")
 	}
-	timber.Debug(conf.DeviceName)
+
+	device, err := system.Load()
+	if err != nil {
+		timber.Fatal(err, "failed to load system information")
+	}
+	timber.Debugf("%#v", device)
 }
