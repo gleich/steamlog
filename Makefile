@@ -1,4 +1,5 @@
 sync-steamdeck:
+	GOOS=linux GOARCH=amd64 go build -o ./bin/steamlog .
 	rsync -avh --delete --info=progress2 --exclude=".git" . deck@steamdeck:~/steamlog/
 
 sync-windows:
